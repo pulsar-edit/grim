@@ -2,7 +2,7 @@
   "name": "grim",
   "version": "2.0.3",
   "description": "Log usage of deprecated methods",
-  "main": "./lib/grim",
+  "main": "./src/grim.js",
   "scripts": {
     "prepublish": "grunt clean lint coffee",
     "test": "grunt test"
