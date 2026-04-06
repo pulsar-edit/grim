@@ -1,17 +1,8 @@
-/*
- * decaffeinate suggestions:
- * DS101: Remove unnecessary use of Array.from
- * DS102: Remove unnecessary code created because of implicit returns
- * DS103: Rewrite code to no longer use __guard__, or convert again using --optional-chaining
- * DS104: Avoid inline assignments
- * DS207: Consider shorter variations of null checks
- * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
- */
-const Deprecation = require('./deprecation');
+const Deprecation = require('./deprecation.js');
 
 if (global.__grim__ == null) {
-  const {Emitter} = require('event-kit');
-  var grim = (global.__grim__ = {
+  const { Emitter } = require('event-kit');
+  const grim = {
     deprecations: {},
     emitter: new Emitter,
     includeDeprecatedAPIs: true,
@@ -58,7 +49,7 @@ if (global.__grim__ == null) {
         Error.stackTraceLimit = 7;
         const error = new Error;
         // Get an array of v8 CallSite objects
-        stack = (left = (typeof error.getRawStack === 'function' ? error.getRawStack() : undefined)) != null ? left : getRawStack(error);
+        stack = error?.getRawStack?.() ?? getRawStack(error);
         stack = stack.slice(1);
       } finally {
         Error.stackTraceLimit = originalStackTraceLimit;
@@ -68,10 +59,12 @@ if (global.__grim__ == null) {
       const deprecationSite = stack[0];
       const fileName = deprecationSite.getFileName();
       const lineNumber = deprecationSite.getLineNumber();
-      const packageName = (metadata != null ? metadata.packageName : undefined) != null ? (metadata != null ? metadata.packageName : undefined) : "";
+      const packageName = metadata?.packageName ?? "";
       if (grim.deprecations[fileName] == null) { grim.deprecations[fileName] = {}; }
       if (grim.deprecations[fileName][lineNumber] == null) { grim.deprecations[fileName][lineNumber] = {}; }
-      if (grim.deprecations[fileName][lineNumber][packageName] == null) { grim.deprecations[fileName][lineNumber][packageName] = new Deprecation(message); }
+      if (grim.deprecations[fileName][lineNumber][packageName] == null) {
+        grim.deprecations[fileName][lineNumber][packageName] = new Deprecation(message);
+      }
 
       const deprecation = grim.deprecations[fileName][lineNumber][packageName];
 
@@ -85,11 +78,13 @@ if (global.__grim__ == null) {
       const message = deprecation.getMessage();
       const {fileName, lineNumber} = deprecation;
       const stacks = deprecation.getStacks();
-      const packageName = __guard__(stacks[0] != null ? stacks[0].metadata : undefined, x => x.packageName) != null ? __guard__(stacks[0] != null ? stacks[0].metadata : undefined, x => x.packageName) : "";
+      const packageName = stacks[0]?.metadata?.packageName ?? "";
 
       if (grim.deprecations[fileName] == null) { grim.deprecations[fileName] = {}; }
       if (grim.deprecations[fileName][lineNumber] == null) { grim.deprecations[fileName][lineNumber] = {}; }
-      if (grim.deprecations[fileName][lineNumber][packageName] == null) { grim.deprecations[fileName][lineNumber][packageName] = new Deprecation(message, fileName, lineNumber); }
+      if (grim.deprecations[fileName][lineNumber][packageName] == null) {
+        grim.deprecations[fileName][lineNumber][packageName] = new Deprecation(message, fileName, lineNumber);
+      }
 
       deprecation = grim.deprecations[fileName][lineNumber][packageName];
       for (let stack of Array.from(stacks)) { deprecation.addStack(stack, stack.metadata); }
@@ -97,20 +92,18 @@ if (global.__grim__ == null) {
     },
 
     on(eventName, callback) { return grim.emitter.on(eventName, callback); }
-  });
+  };
+
+  global.__grim__ = grim;
 }
 
-var getRawStack = function(error) {
+function getRawStack(error) {
   const originalPrepareStackTrace = Error.prepareStackTrace;
   Error.prepareStackTrace = (error, stack) => stack;
   Error.captureStackTrace(error, getRawStack);
   const result = error.stack;
   Error.prepareStackTrace = originalPrepareStackTrace;
   return result;
-};
+}
 
 module.exports = global.__grim__;
-
-function __guard__(value, transform) {
-  return (typeof value !== 'undefined' && value !== null) ? transform(value) : undefined;
-}

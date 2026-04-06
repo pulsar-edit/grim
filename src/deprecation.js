@@ -1,16 +1,8 @@
-/*
- * decaffeinate suggestions:
- * DS101: Remove unnecessary use of Array.from
- * DS102: Remove unnecessary code created because of implicit returns
- * DS104: Avoid inline assignments
- * DS207: Consider shorter variations of null checks
- * Full docs: https://github.com/decaffeinate/decaffeinate/blob/main/docs/suggestions.md
- */
-let Deprecation;
+
 const SourceMapCache = {};
 
 module.exports =
-(Deprecation = class Deprecation {
+class Deprecation {
   static getFunctionNameFromCallsite(callsite) {}
 
   static deserialize({message, fileName, lineNumber, stacks}) {
@@ -33,16 +25,14 @@ module.exports =
     if (callsite.functionName != null) { return callsite.functionName; }
 
     if (callsite.isToplevel()) {
-      let left;
-      return (left = callsite.getFunctionName()) != null ? left : '<unknown>';
+      return callsite.getFunctionName() ?? "<unknown>";
     } else {
       if (callsite.isConstructor()) {
         return `new ${callsite.getFunctionName()}`;
       } else if (callsite.getMethodName() && !callsite.getFunctionName()) {
         return callsite.getMethodName();
       } else {
-        let left1, left2;
-        return `${callsite.getTypeName()}.${(left1 = (left2 = callsite.getMethodName()) != null ? left2 : callsite.getFunctionName()) != null ? left1 : '<anonymous>'}`;
+        return `${callsite.getTypeName()}.${callsite.getMethodName() ?? callsite.getFunctionName() ?? "<anonymous>" }`;
       }
     }
   }
@@ -129,4 +119,4 @@ module.exports =
       stacks: this.getStacks()
     };
   }
-});
+}
