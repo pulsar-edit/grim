@@ -14,7 +14,7 @@
   "bugs": {
     "url": "https://github.com/pulsar-edit/grim/issues"
   },
-  "licenses": "MIT",
+  "license": "MIT",
   "dependencies": {
     "event-kit": "^2.0.0"
   },
