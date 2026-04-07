@@ -1,5 +1,5 @@
 {
-  "name": "grim",
+  "name": "@pulsar-edit/grim",
   "version": "2.0.3",
   "description": "Log usage of deprecated methods",
   "main": "./lib/grim",
@@ -9,17 +9,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/atom/grim.git"
+    "url": "https://github.com/pulsar-edit/grim.git"
   },
   "bugs": {
-    "url": "https://github.com/atom/grim/issues"
+    "url": "https://github.com/pulsar-edit/grim/issues"
   },
-  "licenses": [
-    {
-      "type": "MIT",
-      "url": "http://github.com/atom/grim/raw/master/LICENSE.md"
-    }
-  ],
+  "license": "MIT",
   "dependencies": {
     "event-kit": "^2.0.0"
   },
